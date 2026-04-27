@@ -50,26 +50,26 @@ def retrieve(query, index, chunks, k=3):
     return results
 
 
-
-generator = pipeline("text-generation", model="google/flan-t5-base")
+generator = pipeline("text-generation", model="distilgpt2")
 
 
 def generate_answer(query, retrieved_chunks):
     context = "\n".join(retrieved_chunks)
 
     prompt = f"""
-    Answer the question based only on the context.
+Answer ONLY from the context below.
+If not found, say "Not found in documents".
 
-    Context:
-    {context}
+Context:
+{context}
 
-    Question:
-    {query}
+Question:
+{query}
 
-    Answer:
-    """
+Answer:
+"""
 
-    result = generator(prompt, max_new_tokens=100)
+    result = generator(prompt, max_length=200, num_return_sequences=1)
     return result[0]["generated_text"]
 
 
